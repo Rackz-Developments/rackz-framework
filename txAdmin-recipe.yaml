@@ -1,0 +1,112 @@
+# ============================================================
+#  RACKZ DEVELOPMENTS - TXADMIN RECIPE - GITHUB REMOTE URL TEMPLATE
+#  Watermarked by Rackz Developments | v1.1.0 - FIXED FOR TXADMIN
+#  USE THIS URL IN TXADMIN: https://raw.githubusercontent.com/Rackz-Developments/rackz-framework/main/txAdmin-recipe.yaml
+# ============================================================
+name: Rackz Framework v1.1.0
+author: Rackz Developments
+description: Advanced ESX Alternative - HeidiSQL + ox_inventory + ox_target + illenium-appearance + Clothing/Banking/Garage. Watermarked by Rackz Developments.
+
+variables:
+  mysqlConnectionString: "mysql://root:password@localhost/rackz_framework?charset=utf8mb4"
+
+tasks:
+  # --- Dependencies from GitHub (official) - CORRECT SYNTAX: src/dest ---
+  - action: download_github
+    src: overextended/oxmysql
+    dest: ./resources/oxmysql
+
+  - action: download_github
+    src: overextended/ox_lib
+    dest: ./resources/ox_lib
+
+  - action: download_github
+    src: overextended/ox_inventory
+    dest: ./resources/ox_inventory
+
+  - action: download_github
+    src: overextended/ox_target
+    dest: ./resources/ox_target
+
+  - action: download_file
+    url: https://github.com/iLLeniumStudios/illenium-appearance/archive/refs/heads/main.zip
+    path: ./tmp/illenium-appearance.zip
+
+  - action: unzip
+    src: ./tmp/illenium-appearance.zip
+    dest: ./tmp
+
+  - action: move_path
+    src: ./tmp/illenium-appearance-main
+    dest: ./resources/illenium-appearance
+
+  - action: remove_path
+    path: ./tmp/illenium-appearance.zip
+
+  # --- Rackz Framework via GitHub Releases (REMOTE URL TEMPLATE) ---
+  - action: download_file
+    url: https://github.com/Rackz-Developments/rackz-framework/releases/latest/download/Rackz-Framework.zip
+    path: ./tmp/Rackz-Framework.zip
+
+  - action: unzip
+    src: ./tmp/Rackz-Framework.zip
+    dest: ./tmp
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/rackz_core
+    dest: ./resources/rackz_core
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/rackz_identity
+    dest: ./resources/rackz_identity
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/rackz_multicharacter
+    dest: ./resources/rackz_multicharacter
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/rackz_clothing
+    dest: ./resources/rackz_clothing
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/rackz_banking
+    dest: ./resources/rackz_banking
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/rackz_garage
+    dest: ./resources/rackz_garage
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/sql
+    dest: ./resources/Rackz-Framework/sql
+
+  - action: move_path
+    src: ./tmp/Rackz-Framework/server.cfg.example
+    dest: ./resources/Rackz-Framework/server.cfg.example
+
+  # --- Generate server.cfg - CORRECT SYNTAX: file/data ---
+  - action: write_file
+    file: ./server.cfg
+    data: |
+      # Rackz Developments - Generated via GitHub Remote URL Template v1.1.0
+      # Watermarked by Rackz Developments | Do not remove
+      set mysql_connection_string "{{mysqlConnectionString}}"
+      set oxmysql_debug false
+      ensure oxmysql
+      ensure ox_lib
+      ensure ox_inventory
+      ensure ox_target
+      ensure illenium-appearance
+      ensure rackz_core
+      ensure rackz_identity
+      ensure rackz_multicharacter
+      ensure rackz_clothing
+      ensure rackz_banking
+      ensure rackz_garage
+      # Watermarked by Rackz Developments - https://github.com/Rackz-Developments/rackz-framework
+
+  - action: remove_path
+    path: ./tmp/Rackz-Framework.zip
+
+  - action: remove_path
+    path: ./tmp/Rackz-Framework

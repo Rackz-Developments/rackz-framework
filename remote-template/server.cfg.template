@@ -1,0 +1,26 @@
+# ============================================================
+#  RACKZ DEVELOPMENTS - REMOTE URL TEMPLATE - server.cfg
+#  Watermarked by Rackz Developments | v1.1.0
+#  Replace mysql_connection_string and ensure order matters
+# ============================================================
+set mysql_connection_string "mysql://root:password@localhost/rackz_framework?charset=utf8mb4"
+set oxmysql_debug false
+
+# Dependencies via remote template
+ensure oxmysql
+ensure ox_lib
+ensure ox_inventory
+ensure ox_target
+ensure illenium-appearance
+
+# Rackz Framework - Remote Template (auto-downloaded via install.sh)
+ensure rackz_core
+ensure rackz_identity
+ensure rackz_multicharacter
+ensure rackz_clothing
+ensure rackz_banking
+ensure rackz_garage
+
+# Watermark - Do not remove - Rackz Developments
+sets tags "Rackz, Framework, OX, Illenium"
+add_ace group.admin "rackz.admin" allow

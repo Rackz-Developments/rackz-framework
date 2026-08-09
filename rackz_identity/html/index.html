@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rackz Identity - Watermarked by Rackz Developments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- RACKZ DEVELOPMENTS WATERMARK - DO NOT REMOVE -->
+<div id="identity-wrapper" style="display:none;">
+    <div class="watermark">RACKZ DEVELOPMENTS</div>
+    <div class="card">
+        <div class="header">
+            <h1>RACKZ <span>IDENTITY</span></h1>
+            <p>Create your character • Crash-Proof System</p>
+        </div>
+        <div id="error-box"></div>
+        <form id="identity-form" onsubmit="return false;">
+            <div class="row">
+                <div class="field">
+                    <label>First Name</label>
+                    <input type="text" id="firstname" placeholder="John" maxlength="20" required>
+                </div>
+                <div class="field">
+                    <label>Last Name</label>
+                    <input type="text" id="lastname" placeholder="Doe" maxlength="20" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label>Date of Birth</label>
+                    <input type="text" id="dob" placeholder="DD/MM/YYYY" value="01/01/2000" required>
+                </div>
+                <div class="field">
+                    <label>Sex</label>
+                    <div class="sex-toggle">
+                        <button type="button" id="sex-m" class="sex-btn active" onclick="setSex('m')">♂ Male</button>
+                        <button type="button" id="sex-f" class="sex-btn" onclick="setSex('f')">♀ Female</button>
+                    </div>
+                </div>
+            </div>
+            <div class="field">
+                <label>Height (120-220cm) — <span id="height-val">180</span>cm</label>
+                <input type="range" id="height" min="120" max="220" value="180">
+            </div>
+            <div class="actions">
+                <button type="button" class="btn secondary" onclick="closeIdentity()">← Back</button>
+                <button type="button" class="btn primary" onclick="submitIdentity()">Create Character →</button>
+            </div>
+        </form>
+        <div class="footer">Watermarked by <strong>Rackz Developments</strong> • Advanced Framework v1.0</div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

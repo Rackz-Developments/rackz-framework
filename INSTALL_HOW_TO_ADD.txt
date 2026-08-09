@@ -1,0 +1,38 @@
+RACKZ DEVELOPMENTS - HOW TO ADD TO SERVER (v1.1.0)
+==================================================
+Watermarked by Rackz Developments
+
+1. DOWNLOAD: Download Rackz-Framework.zip from workspace
+2. UNZIP: Drag the whole Rackz-Framework folder to your server resources folder
+   Example: /resources/Rackz-Framework/
+   You should have: resources/Rackz-Framework/rackz_core, rackz_clothing, etc.
+   OR move each rackz_* separately to resources/[rackz]/
+
+3. HEIDISQL: Import sql/database.sql
+   - Open HeidiSQL -> Connect -> File -> Run SQL file -> select database.sql
+   - Creates rackz_framework DB with 10 tables
+
+4. SERVER.CFG: Add in EXACT ORDER (copy from server.cfg.example):
+   ensure oxmysql
+   ensure ox_lib
+   ensure ox_inventory
+   ensure ox_target
+   ensure illenium-appearance
+   ensure rackz_core
+   ensure rackz_identity
+   ensure rackz_multicharacter
+   ensure rackz_clothing
+   ensure rackz_banking
+   ensure rackz_garage
+
+   REMOVE: es_extended, esx_multicharacter, esx_identity, esx_skin
+
+5. RESTART: restart server or use console: refresh + ensure rackz_core
+
+6. TEST INGAME:
+   - Multichar cinematic -> Create character -> Identity -> Spawn
+   - /clothing at Binco (ox_target)
+   - /bank at ATM (ox_target)
+   - Pillbox Garage blip -> Open Garage -> /givecar [id] adder
+
+SUPPORT: Rackz Developments Discord

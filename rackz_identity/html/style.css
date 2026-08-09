@@ -1,0 +1,25 @@
+/* RACKZ DEVELOPMENTS - IDENTITY STYLE - WATERMARKED */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Poppins,sans-serif}
+body{background:transparent;overflow:hidden}
+#identity-wrapper{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, rgba(10,10,20,0.55) 0%, rgba(0,0,0,0.85) 100%);backdrop-filter:blur(6px)}
+.watermark{position:absolute;top:22px;right:26px;font-size:11px;letter-spacing:3px;color:rgba(0,255,255,0.45);font-weight:700;border:1px solid rgba(0,255,255,0.25);padding:6px 14px;border-radius:20px;background:rgba(0,255,255,0.06)}
+.card{width:540px;background:linear-gradient(180deg, rgba(18,18,28,0.96), rgba(10,10,18,0.98));border:1px solid rgba(0,255,255,0.18);border-radius:18px;padding:28px 30px;box-shadow:0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(0,255,255,0.08)}
+.header h1{font-size:28px;color:#fff;letter-spacing:1px}
+.header h1 span{color:#00e5ff}
+.header p{color:#9aa0b5;font-size:13px;margin-top:4px;margin-bottom:18px}
+#error-box{display:none;background:rgba(255,50,70,0.12);border:1px solid rgba(255,50,70,0.35);color:#ff6b7a;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:14px}
+.row{display:flex;gap:14px}
+.field{flex:1;margin-bottom:14px;display:flex;flex-direction:column}
+.field label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8a8fa6;margin-bottom:6px;font-weight:600}
+.field input[type=text]{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);color:#fff;padding:12px 14px;border-radius:10px;outline:none;transition:.2s}
+.field input[type=text]:focus{border-color:rgba(0,255,255,0.5);background:rgba(255,255,255,0.09)}
+.field input[type=range]{accent-color:#00e5ff}
+.sex-toggle{display:flex;gap:8px}
+.sex-btn{flex:1;padding:11px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:#aab0c6;cursor:pointer;font-weight:600;transition:.2s}
+.sex-btn.active{background:linear-gradient(135deg,#00e5ff,#0088ff);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(0,229,255,0.35)}
+.actions{display:flex;gap:12px;margin-top:8px}
+.btn{flex:1;padding:13px;border-radius:12px;border:none;font-weight:700;cursor:pointer;transition:.2s;letter-spacing:0.3px}
+.btn.primary{background:linear-gradient(135deg,#00e5ff,#0066ff);color:#fff;box-shadow:0 8px 22px rgba(0,102,255,0.35)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(0,102,255,0.45)}
+.btn.secondary{background:rgba(255,255,255,0.06);color:#cbd0e6;border:1px solid rgba(255,255,255,0.08)}
+.footer{margin-top:18px;text-align:center;font-size:11px;color:#6b7190;letter-spacing:0.3px}

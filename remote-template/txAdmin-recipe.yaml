@@ -1,0 +1,93 @@
+# ============================================================
+#  RACKZ DEVELOPMENTS - TXADMIN RECIPE (Remote Template)
+#  Watermarked by Rackz Developments | v1.1.0
+#  Import in txAdmin -> Recipe Deployer
+# ============================================================
+name: Rackz Advanced Framework v1.1.0
+author: Rackz Developments
+description: ESX Alternative - HeidiSQL + ox_inventory + ox_target + illenium-appearance
+
+variables:
+  - name: mysql_connection_string
+    label: MySQL Connection String
+    description: "HeidiSQL - mysql://user:pass@localhost/rackz_framework?charset=utf8mb4"
+    default: "mysql://root:password@localhost/rackz_framework?charset=utf8mb4"
+
+tasks:
+  - action: download_github
+    repo: overextended/oxmysql
+    dest: ./resources/oxmysql
+
+  - action: download_github
+    repo: overextended/ox_lib
+    dest: ./resources/ox_lib
+
+  - action: download_github
+    repo: overextended/ox_inventory
+    dest: ./resources/ox_inventory
+
+  - action: download_github
+    repo: overextended/ox_target
+    dest: ./resources/ox_target
+
+  - action: download_github
+    repo: illenium040/illenium-appearance
+    dest: ./resources/illenium-appearance
+
+  # Rackz Framework - REMOTE ZIP TEMPLATE
+  - action: download_file
+    url: https://8000-ixggncw4m5d2zyhhzpzr0.e2b.app/Rackz-Framework.zip
+    dest: ./tmp/Rackz-Framework.zip
+
+  - action: unzip
+    src: ./tmp/Rackz-Framework.zip
+    dest: ./resources
+
+  - action: move
+    src: ./resources/Rackz-Framework/rackz_core
+    dest: ./resources/rackz_core
+
+  - action: move
+    src: ./resources/Rackz-Framework/rackz_identity
+    dest: ./resources/rackz_identity
+
+  - action: move
+    src: ./resources/Rackz-Framework/rackz_multicharacter
+    dest: ./resources/rackz_multicharacter
+
+  - action: move
+    src: ./resources/Rackz-Framework/rackz_clothing
+    dest: ./resources/rackz_clothing
+
+  - action: move
+    src: ./resources/Rackz-Framework/rackz_banking
+    dest: ./resources/rackz_banking
+
+  - action: move
+    src: ./resources/Rackz-Framework/rackz_garage
+    dest: ./resources/rackz_garage
+
+  - action: write_file
+    dest: ./server.cfg
+    content: |
+      # Rackz Developments - Generated via Remote Template v1.1.0
+      set mysql_connection_string "{{mysql_connection_string}}"
+      ensure oxmysql
+      ensure ox_lib
+      ensure ox_inventory
+      ensure ox_target
+      ensure illenium-appearance
+      ensure rackz_core
+      ensure rackz_identity
+      ensure rackz_multicharacter
+      ensure rackz_clothing
+      ensure rackz_banking
+      ensure rackz_garage
+      # Watermarked by Rackz Developments
+
+  - action: display_message
+    message: |
+      Rackz Framework installed!
+      1. Import resources/Rackz-Framework/sql/database.sql via HeidiSQL
+      2. Restart server
+      3. Watermarked by Rackz Developments

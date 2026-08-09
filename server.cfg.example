@@ -1,0 +1,48 @@
+# ============================================================
+#  RACKZ DEVELOPMENTS - SERVER.CFG EXAMPLE - v1.1.0
+#  Watermarked by Rackz Developments
+#  Core + Identity + Multichar + Clothing + Banking + Garage
+#  Copy this into your server.cfg
+# ============================================================
+
+# Database - HeidiSQL rackz_framework
+set mysql_connection_string "mysql://root:password@localhost/rackz_framework?charset=utf8mb4"
+set oxmysql_debug false
+
+# Dependencies - MUST LOAD FIRST
+ensure oxmysql
+ensure ox_lib
+ensure ox_inventory
+ensure ox_target
+ensure illenium-appearance  # REQUIRED for rackz_clothing (or qb-clothing alternative)
+
+# Rackz Framework - CORE (ORDER MATTERS)
+ensure rackz_core
+ensure rackz_identity
+ensure rackz_multicharacter
+ensure rackz_clothing
+ensure rackz_banking
+ensure rackz_garage
+
+# Optional: disable ESX - COMMENT OUT
+# ensure es_extended
+# ensure esx_multicharacter
+# ensure esx_identity
+# ensure esx_skin
+
+# Your other resources using Rackz
+# ensure rackz_hud
+# ensure qb-clothing # alternative if not using illenium
+
+# System
+add_ace group.admin "rackz.admin" allow
+add_principal identifier.license:yourlicense group.admin
+
+# Convars
+set temp_convar "hey world!"
+sets locale "en-GB"
+sets tags "Rackz, Framework, Roleplay, Ox, Illenium"
+
+# Watermark - Do not remove
+# Rackz Developments - Advanced Framework v1.1.0
+# Full pack: Core + Multichar + Identity + Clothing + Banking + Garage

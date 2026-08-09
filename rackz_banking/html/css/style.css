@@ -1,0 +1,41 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
+body{background:transparent;overflow:hidden}
+#banking{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center, rgba(0,20,40,0.55), rgba(0,0,0,0.82));backdrop-filter:blur(8px)}
+.watermark{position:absolute;top:18px;right:20px;font-size:11px;letter-spacing:2px;color:rgba(0,229,255,0.45);border:1px solid rgba(0,229,255,0.2);padding:6px 12px;border-radius:20px;background:rgba(0,229,255,0.06)}
+.panel{width:980px;max-height:92vh;overflow:auto;background:linear-gradient(180deg, rgba(16,18,30,0.98), rgba(10,11,20,0.98));border:1px solid rgba(0,229,255,0.18);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.7);padding:24px}
+.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:16px}
+.bank-logo{display:flex;gap:14px;align-items:center}
+.icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#00e5ff,#0066ff);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(0,229,255,0.3)}
+.header h1{font-family:'Space Grotesk',sans-serif;font-size:22px;letter-spacing:1px}
+.header h1 span{color:#00e5ff}
+.header p{font-size:12px;color:#8a8fa6}
+.close{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer}
+.balances{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.bal-card{border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden}
+.bal-card::after{content:'';position:absolute;inset:0;opacity:0.06}
+.bal-card.bank{background:linear-gradient(135deg,#00e5ff18,#0066ff18);border-color:rgba(0,229,255,0.25)}
+.bal-card.cash{background:linear-gradient(135deg,#22c55e18,#16a34a18);border-color:rgba(34,197,94,0.25)}
+.bal-card.black{background:linear-gradient(135deg,#ef444418,#dc262618);border-color:rgba(239,68,68,0.25)}
+.bal-card span{font-size:10px;letter-spacing:1.2px;color:#8a8fa6}
+.bal-card b{font-size:26px;display:block;margin-top:6px}
+.bal-card small{font-size:10px;color:#6b7190}
+.actions-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-top:18px}
+.action-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:16px}
+.action-box h3{font-size:13px;margin-bottom:10px}
+.action-box input{width:100%;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.08);color:#fff;padding:10px 12px;border-radius:10px;margin-bottom:8px;outline:none}
+.action-box input:focus{border-color:rgba(0,229,255,0.4)}
+.btn{width:100%;padding:11px;border-radius:10px;border:none;font-weight:800;cursor:pointer;transition:.2s}
+.btn.primary{background:linear-gradient(135deg,#00e5ff,#0066ff);color:#fff;box-shadow:0 8px 20px rgba(0,102,255,0.3)}
+.btn.secondary{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff}
+.btn.transfer-btn{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff}
+#search-results{font-size:12px;color:#8a8fa6;margin-top:6px}
+.history{margin-top:18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:16px}
+.history h3{font-size:13px;margin-bottom:10px}
+#tx-list{max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.tx{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+.tx small{color:#7b809e;font-size:11px}
+.tx b{font-size:13px}
+.tx.deposit b{color:#22c55e}
+.tx.withdraw b{color:#f59e0b}
+.tx.transfer b{color:#00e5ff}
+.footer{margin-top:14px;text-align:center;font-size:11px;color:#6b7190}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rackz Multicharacter - Rackz Developments</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app" style="display:none;">
+    <!-- WATERMARK - DO NOT REMOVE - Rackz Developments -->
+    <div class="topbar">
+        <div class="logo">
+            <div class="logo-icon">R</div>
+            <div>
+                <div class="logo-title">RACKZ <span>DEVELOPMENTS</span></div>
+                <div class="logo-sub">ADVANCED FRAMEWORK v1.0 • HEIDISQL • OX NATIVE</div>
+            </div>
+        </div>
+        <div class="top-actions">
+            <div class="players-online"><span id="online-count">●</span> Framework Ready</div>
+            <button class="btn-quit" onclick="quitGame()">EXIT</button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="left">
+            <h1>SELECT<br><span>CHARACTER</span></h1>
+            <p class="subtitle">Choose your identity. Every slot is an independent life — separate bank, job, inventory & housing.</p>
+            <div class="stats-row">
+                <div class="stat"><b id="total-chars">0</b><span>Characters</span></div>
+                <div class="stat"><b>5</b><span>Max Slots</span></div>
+                <div class="stat"><b>OX</b><span>Inventory</span></div>
+            </div>
+            <div class="ox-badge">
+                <span>⚡</span> 100% OX Inventory & OX Target Native • Zero ESX Dependency
+            </div>
+        </div>
+
+        <div class="right" id="char-grid">
+            <!-- JS injects 5 slots -->
+        </div>
+    </div>
+
+    <div id="loading" style="display:none;">
+        <div class="spinner"></div>
+        <p id="loading-msg">Loading character...</p>
+    </div>
+
+    <div id="error-toast"></div>
+
+    <div class="bottom-watermark">Watermarked by <strong>Rackz Developments</strong> — Rackz Advanced Framework | Not ESX • Fully Custom Database • rackz_framework</div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

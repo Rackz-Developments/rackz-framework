@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rackz Banking - Rackz Developments</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="banking" style="display:none;">
+    <div class="watermark">RACKZ DEVELOPMENTS • BANKING v1.0</div>
+    <div class="panel">
+        <div class="header">
+            <div class="bank-logo">
+                <div class="icon">◈</div>
+                <div>
+                    <h1>RACKZ <span>BANK</span></h1>
+                    <p id="player-name">Welcome, John Doe</p>
+                </div>
+            </div>
+            <button class="close" onclick="closeBank()">✕</button>
+        </div>
+
+        <div class="balances">
+            <div class="bal-card bank">
+                <span>BANK BALANCE</span>
+                <b id="bank-amount">$0</b>
+                <small>HeidiSQL rackz_characters.bank</small>
+            </div>
+            <div class="bal-card cash">
+                <span>CASH</span>
+                <b id="cash-amount">$0</b>
+                <small>ox_inventory cash</small>
+            </div>
+            <div class="bal-card black">
+                <span>BLACK MONEY</span>
+                <b id="black-amount">$0</b>
+                <small>Hidden</small>
+            </div>
+        </div>
+
+        <div class="actions-grid">
+            <div class="action-box">
+                <h3>💰 Deposit</h3>
+                <input id="deposit-amount" type="number" placeholder="Amount">
+                <button class="btn primary" onclick="doDeposit()">Deposit → Bank</button>
+            </div>
+            <div class="action-box">
+                <h3>🏧 Withdraw</h3>
+                <input id="withdraw-amount" type="number" placeholder="Amount">
+                <button class="btn secondary" onclick="doWithdraw()">Withdraw → Cash</button>
+            </div>
+            <div class="action-box transfer">
+                <h3>↗ Transfer</h3>
+                <input id="transfer-target" type="text" placeholder="CitizenID or Server ID (e.g. RACKZ123456JD or 1)">
+                <input id="transfer-amount" type="number" placeholder="Amount">
+                <input id="transfer-note" type="text" placeholder="Note (optional)">
+                <button class="btn transfer-btn" onclick="doTransfer()">Transfer</button>
+                <div id="search-results"></div>
+            </div>
+        </div>
+
+        <div class="history">
+            <h3>Recent Transactions</h3>
+            <div id="tx-list"></div>
+        </div>
+
+        <div class="footer">Watermarked by <strong>Rackz Developments</strong> • rackz_banking • ox_target ATM • HeidiSQL</div>
+    </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

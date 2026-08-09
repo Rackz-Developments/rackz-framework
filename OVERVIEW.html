@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rackz Framework - Overview - Rackz Developments</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#06070e;color:#fff;min-height:100vh}
+.hero{background:linear-gradient(135deg,#00e5ff0d,#7c3aed15),radial-gradient(ellipse 600px 400px at 30% 0%,rgba(0,229,255,0.12),transparent);padding:48px 40px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.25);padding:8px 14px;border-radius:20px;font-size:12px;letter-spacing:1px;font-weight:700;color:#00e5ff}
+h1{font-size:42px;margin-top:16px;line-height:1}
+h1 span{color:#00e5ff}
+.hero p{color:#9aa0b8;margin-top:12px;max-width:720px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;padding:28px 40px}
+.card{background:linear-gradient(180deg,rgba(18,18,28,0.96),rgba(12,12,20,0.98));border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:22px}
+.card h3{font-size:15px;letter-spacing:0.5px}
+.card h3 span{color:#00e5ff}
+.card p{font-size:13px;color:#8a8fa6;margin-top:8px;line-height:1.6}
+code{background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:6px;font-size:12px;color:#00e5ff}
+.list{margin-top:10px;list-style:none}
+.list li{font-size:13px;color:#cbd5e1;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between}
+.list li b{color:#fff}
+.watermark{text-align:center;padding:20px;color:rgba(255,255,255,0.3);font-size:12px;letter-spacing:1px}
+a{color:#00e5ff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="hero">
+<div class="badge">● WATERMARKED BY RACKZ DEVELOPMENTS • v1.0.0</div>
+<h1>RACKZ <span>ADVANCED FRAMEWORK</span></h1>
+<p>ESX-like familiarity, 100% custom codebase. Own HeidiSQL database (<code>rackz_framework</code>), crash-proof multicharacter & identity, 100% <b>ox_inventory</b> + <b>ox_target</b> native. No ESX dependency.</p>
+<p style="margin-top:10px;font-size:13px;color:#7b809e;">📂 Workspace: <code>/home/user/Rackz-Framework</code> • 📦 Zip: <code>Rackz-Framework.zip</code> (38KB) • Import <code>sql/database.sql</code> via HeidiSQL</p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>🗄️ <span>HeidiSQL</span> Database</h3>
+<p>Custom <code>rackz_users</code> + <code>rackz_characters</code> (5 slots, citizenid <code>RACKZ######XX</code>). Foreign key, unique slot, InnoDB utf8mb4.</p>
+<ul class="list">
+<li><b>Tables</b> <span>users, characters, jobs, vehicles, houses</span></li>
+<li><b>Import</b> <span>File → Run SQL file</span></li>
+<li><b>ox_inventory</b> <span>Uses its own table</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>👤 <span>Player Object</span> — More than ESX</h3>
+<p><code>exports.rackz_core:GetPlayerFromId(src)</code> with money, job, gang, inventory, metadata.</p>
+<ul class="list">
+<li><b>Money</b> <span>bank / money / black_money / crypto</span></li>
+<li><b>Job/Gang</b> <span>setJob, setGang DB synced</span></li>
+<li><b>Inventory</b> <span>addItem / hasItem → ox_inventory</span></li>
+<li><b>Save</b> <span>position + metadata auto 60s</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>🎭 <span>Multicharacter</span> — Cinematic & Crash-Proof</h3>
+<p>RoutingBucket isolated (+100), 5 slots, glass/cinematic UI, ox_lib confirm on delete, no fall-through.</p>
+<ul class="list">
+<li><b>Spawn</b> <span>402.9, -996.8, -100.0 interior</span></li>
+<li><b>Preview</b> <span>Initials avatar, bank, phone</span></li>
+<li><b>Delete</b> <span>Also wipes vehicles</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>🪪 <span>Identity</span> — Custom, Won't Crash</h3>
+<p>Timeout-safe model loader (5s), sex toggle live preview, DOB/height validation, auto-select after create.</p>
+<ul class="list">
+<li><b>Fields</b> <span>firstname, lastname, DOB, sex, height</span></li>
+<li><b>Validation</b> <span>Server + client</span></li>
+<li><b>Skin</b> <span>Hook illenium-appearance</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>🎒 <span>OX Native</span></h3>
+<p>Zero markers. All interactions via ox_target, all items via ox_inventory with citizenid metadata.</p>
+<ul class="list">
+<li><b>Inventories</b> <span>setPlayerInventory API</span></li>
+<li><b>Target</b> <span>BoxZone / SphereZone examples</span></li>
+<li><b>Shops</b> <span>Metadata-ready</span></li>
+</ul>
+</div>
+<div class="card">
+<h3>⚙️ <span>Install</span> — 2 Minutes</h3>
+<p>Add to <code>server.cfg</code> in order: oxmysql → ox_lib → ox_inventory → ox_target → rackz_*</p>
+<ul class="list">
+<li><b>1</b> <span>Import sql/database.sql</span></li>
+<li><b>2</b> <span>ensure rackz_core etc.</span></li>
+<li><b>3</b> <span>Disable es_extended</span></li>
+<li><b>4</b> <span>restart + join</span></li>
+</ul>
+</div>
+</div>
+<div class="watermark">Watermarked by <b style="color:#00e5ff">Rackz Developments</b> — Do not remove watermark • Advanced Framework v1.0.0</div>
+</body>
+</html>
